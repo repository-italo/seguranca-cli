@@ -1,0 +1,22 @@
+{
+  "name": "seguranca",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "seguranca": "node src/index.js"
+  },
+  "bin": {
+    "seguranca": "./src/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "commander": "^15.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6"
+  }
+}
