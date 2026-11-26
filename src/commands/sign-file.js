@@ -1,5 +1,5 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { sign } from "node:crypto";
+import { createPrivateKey, sign } from "node:crypto";
 /**
  *
  * @param {string} filePath
@@ -7,8 +7,12 @@ import { sign } from "node:crypto";
  * @param {string} signaturePath
  */
 export function signFile(filePath, privateKeyPath, signaturePath) {
-    const privateKey = readFileSync(privateKeyPath);
+    const privateKey = createPrivateKey(readFileSync(privateKeyPath));
+    if (privateKey.asymmetricKeyType !== 'ed25519') {
+        throw new TypeError('The private key must be Ed25519');
+    }
+
     const fileContent = readFileSync(filePath);
-    const signFile = sign('ED25519', fileContent, privateKey);
-    writeFileSync(signaturePath, signFile);
+    const signature = sign(null, fileContent, privateKey);
+    writeFileSync(signaturePath, signature);
 }

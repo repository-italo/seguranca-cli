@@ -8,12 +8,12 @@ import { verifySignature } from './commands/verify-signature.js';
 
 program
     .name('seguranca')
-    .description('CLI para operações de segurança')
+    .description('Command-line tool for file integrity and digital signatures')
     .version('1.0.0');
 
 program
     .command('keygen <privateKeyPath> <publicKeyPath>')
-    .description('Gerar par de chaves ED25519')
+    .description('Generate an Ed25519 key pair')
     .action((privateKeyPath, publicKeyPath) => {
         generateKeys(privateKeyPath, publicKeyPath);
         process.exit(0);
@@ -21,7 +21,7 @@ program
 
 program
     .command('hash <filePath>')
-    .description('Calcular o hash SHA-256 de qualquer arquivo informado')
+    .description('Calculate the SHA-256 hash of a file')
     .action((filePath) => {
         calculateHash(filePath);
         process.exit(0);
@@ -29,7 +29,7 @@ program
 
 program
     .command('check <filePath> <referenceHash>')
-    .description('Comparar o hash SHA-256 calculado com um valor de referência')
+    .description('Compare the SHA-256 hash of a file with a reference hash')
     .action((filePath, referenceHash) => {
         checkHash(filePath, referenceHash)
         process.exit(0);
@@ -37,7 +37,7 @@ program
 
 program
     .command('sign <filePath> <privateKeyPath> <signaturePath>')
-    .description('Gerar uma assinatura digital de um arquivo utilizando a chave privada')
+    .description('Sign a file with a private key')
     .action((filePath, privateKeyPath, signaturePath) => {
         signFile(filePath, privateKeyPath, signaturePath);
         process.exit(0);
@@ -45,7 +45,7 @@ program
 
 program
     .command('verify <filePath> <publicKeyPath> <signaturePath>')
-    .description('Verificar uma assinatura digital utilizando a chave pública correspondente')
+    .description('Verify a file signature with the corresponding public key')
     .action((filePath, publicKeyPath, signaturePath) => {
         verifySignature(filePath, publicKeyPath, signaturePath);
         process.exit(0);

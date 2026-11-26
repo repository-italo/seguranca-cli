@@ -13,10 +13,10 @@ export function verifySignature(filePath, publicKeyPath, signaturePath){
     const publicKey = createPublicKey({ key: publicKeyContent, format: 'pem' });
     const signature = readFileSync(signaturePath);
 
-    if (!verify('ed25519', fileContent, publicKey, signature)) {
-        console.log('Assinatura inválida');
+    if (publicKey.asymmetricKeyType !== 'ed25519' || !verify(null, fileContent, publicKey, signature)) {
+        console.log('Invalid signature');
         process.exit(1);
     }
-    console.log('Assinatura válida!');
+    console.log('Valid signature');
 
 }

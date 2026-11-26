@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "seguranca": "node src/index.js"
+    "seguranca": "node src/index.js",
+    "test": "node --test"
   },
   "bin": {
     "seguranca": "./src/index.js"
