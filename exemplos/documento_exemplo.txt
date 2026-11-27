@@ -1,0 +1,2 @@
+Este é um documento de exemplo para testes de hash e assinatura digital.
+Pode ser modificado para demonstrar como o hash muda quando o arquivo é alterado.

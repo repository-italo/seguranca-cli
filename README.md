@@ -2,6 +2,14 @@
 
 Ferramenta de linha de comando em Node.js para calcular e comparar hashes SHA-256, gerar chaves Ed25519, assinar arquivos e verificar assinaturas digitais.
 
+## Integrantes
+
+- Adriana Alves Tavares
+- Fernanda Ferreira Hipólito
+- Italo Feitosa Pinheiro
+
+**Turma:** Turma V (8º Período)
+
 ## Instalação
 
 Requisitos: Node.js 22.12.0 ou superior e npm.
@@ -17,13 +25,13 @@ npm run seguranca -- --help
 
 Execute os comandos na raiz do projeto. O `--` encaminha os argumentos para a CLI.
 
-| Comando | O que faz |
-| --- | --- |
-| `npm run seguranca -- hash <arquivo>` | Exibe o hash SHA-256 do arquivo em hexadecimal minúsculo. |
-| `npm run seguranca -- check <arquivo> <hash-de-referencia>` | Compara o hash do arquivo com o valor fornecido. |
-| `npm run seguranca -- keygen <chave-privada.pem> <chave-publica.pem>` | Gera um par de chaves Ed25519 em formato PEM. |
-| `npm run seguranca -- sign <arquivo> <chave-privada.pem> <assinatura>` | Grava a assinatura digital do arquivo em formato binário. |
-| `npm run seguranca -- verify <arquivo> <chave-publica.pem> <assinatura>` | Verifica a assinatura com a chave pública. |
+| Comando                                                                  | O que faz                                                 |
+| ------------------------------------------------------------------------ | --------------------------------------------------------- |
+| `npm run seguranca -- hash <arquivo>`                                    | Exibe o hash SHA-256 do arquivo em hexadecimal minúsculo. |
+| `npm run seguranca -- check <arquivo> <hash-de-referencia>`              | Compara o hash do arquivo com o valor fornecido.          |
+| `npm run seguranca -- keygen <chave-privada.pem> <chave-publica.pem>`    | Gera um par de chaves Ed25519 em formato PEM.             |
+| `npm run seguranca -- sign <arquivo> <chave-privada.pem> <assinatura>`   | Grava a assinatura digital do arquivo em formato binário. |
+| `npm run seguranca -- verify <arquivo> <chave-publica.pem> <assinatura>` | Verifica a assinatura com a chave pública.                |
 
 `check` compara o texto do hash exatamente como foi fornecido. `check` e `verify` retornam código `0` em caso de sucesso e `1` quando o hash diverge ou a assinatura é inválida, respectivamente. Os comandos que gravam arquivos sobrescrevem destinos existentes.
 

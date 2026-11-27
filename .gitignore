@@ -1,1 +1,7 @@
 node_modules
+*.pdf
+*.pem
+*.sig
+*.key
+.env
+.env.local
