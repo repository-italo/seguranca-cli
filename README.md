@@ -70,3 +70,66 @@ Para rodar apenas os testes de um módulo, informe o arquivo correspondente.
 ```bash
 npm test -- unit/calculate-hash.test.js
 ```
+
+
+---
+
+# Trabalho Prático — Etapa 2: Validação Cruzada de Ferramentas Criptográficas
+
+**Disciplina:** Segurança da Informação  
+**Instituição:** Instituto Federal do Amazonas (IFAM)
+
+## Introdução
+
+A segunda etapa do trabalho prático tem como objetivo realizar a validação cruzada de ferramentas criptográficas desenvolvidas pelos grupos durante a primeira etapa da disciplina.
+
+Nesta etapa, o Time 11 atuou como equipe independente de validação, avaliando a ferramenta desenvolvida pelo Time 3 quanto ao atendimento dos requisitos funcionais, à correção dos mecanismos criptográficos, à reprodutibilidade da instalação e à interoperabilidade entre diferentes implementações.
+
+A avaliação foi realizada sobre a versão oficialmente entregue pelo grupo avaliado, sem modificações no código-fonte original.
+
+## 1. Identificação
+
+- **Grupo avaliador:** Time 11
+- **Integrantes:** Adriana Alves, Fernanda Hipólito e Ítalo Pinheiro.
+- **Grupo avaliado:** Time 3 — Erick e Cairo.
+- **Repositório avaliado:** [seguranca-grupo-Erick-Cairo](https://github.com/Erick-Albert1/seguranca-grupo-Erick-Cairo)
+- **Tag avaliada:** `v1.0-entrega`
+- **Commit avaliado:** `1b3d84d` — Versão final da Etapa 1.
+- **Data da execução:** 03/12/2026.
+
+## 2. Resultados da validação
+
+| ID | Teste | Resultado |
+|---|---|---|
+| T01 | Instalação e execução conforme o README | AP |
+| T02 | Cálculo do hash SHA-256 | AP |
+| T03 | Detecção de alteração do arquivo | AP |
+| T04 | Geração de chaves Ed25519 | AP |
+| T05 | Assinatura e verificação de arquivo original | AP |
+| T06 | Verificação de arquivo adulterado | AP |
+| T07 | Verificação com chave pública incorreta | AP |
+| T08 | Interoperabilidade entre as ferramentas | AP |
+
+**Legenda:** AP — Aprovado; RE — Reprovado; BL — Bloqueado.
+
+## 3. Conclusão técnica
+
+Todos os oito testes obrigatórios foram executados e aprovados, sem identificação de não conformidades nos cenários avaliados.
+
+O teste de interoperabilidade entre a ferramenta do Time 11, desenvolvida em Node.js, e a ferramenta do Time 3, desenvolvida em Python, também foi concluído com sucesso.
+
+**Classificação final: CONFORME.**
+
+## 4. Documentação e evidências
+
+Os detalhes da execução, o ambiente de testes e as evidências obtidas durante a validação estão disponíveis nos seguintes documentos:
+
+- [Relatório de Validação Cruzada](docs/RELATORIO_TESTES.pdf)
+- [Evidências dos Testes](docs/EVIDENCIAS_TESTES.pdf)
+
+## 5. Comunicação dos resultados
+
+Os resultados da avaliação foram comunicados ao grupo avaliado por meio de uma Issue no GitHub, conforme estabelecido no enunciado do trabalho.
+
+- [Issue #1 — Validação Cruzada: Avaliação realizada pelo Grupo 11](https://github.com/Erick-Albert1/seguranca-grupo-Erick-Cairo/issues/1)
+
